@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Bugungi darslar</h1>
+
+{% for s in schedules %}
+<div style="background:white; padding:10px; margin:10px; border-left:5px solid green;">
+    <h3>{{ s.course }}</h3>
+    <p>O‘qituvchi: {{ s.teacher }}</p>
+    <p>Guruh: {{ s.group }}</p>
+    <p>Xona: {{ s.room }}</p>
+    <p>{{ s.start_time }} - {{ s.end_time }}</p>
+</div>
+{% empty %}
+<p>Dars yo‘q</p>
+{% endfor %}
+
+{% endblock %}

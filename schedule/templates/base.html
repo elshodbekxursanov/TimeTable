@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dars Jadvali</title>
+
+    <style>
+        body{
+            margin:0;
+            font-family: Arial, sans-serif;
+            background:#f5f7fa;
+        }
+
+        .navbar{
+            background:#1e293b;
+            padding:15px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .logo{
+            color:white;
+            font-size:20px;
+            font-weight:bold;
+        }
+
+        .menu{
+            display:flex;
+            align-items:center;
+        }
+
+        .menu a{
+            color:white;
+            text-decoration:none;
+            margin:0 8px;
+            padding:8px 12px;
+            border-radius:6px;
+            transition:0.3s;
+        }
+
+        .menu a:hover{
+            background:#334155;
+        }
+
+        .container{
+            padding:20px;
+        }
+
+        .login{background:green;}
+        .logout{background:red;}
+        .register{background:blue;}
+        .user{
+            color:white;
+            margin-right:10px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+
+    <div class="logo">📚 Schedule App</div>
+
+    <div class="menu">
+
+        <!-- USER + AUTH -->
+        {% if user.is_authenticated %}
+            <span class="user">👤 {{ user.username }}</span>
+
+            <a href="{% url 'logout' %}" class="logout">Chiqish</a>
+
+        {% else %}
+            <a href="{% url 'login' %}" class="login">Kirish</a>
+            <a href="{% url 'register' %}" class="register">Register</a>
+        {% endif %}
+
+        <!-- MENU -->
+        <a href="{% url 'schedule' %}">Bugungi</a>
+        <a href="{% url 'monitor' %}">Monitor</a>
+        <a href="{% url 'calendar' %}">Kalendar</a>
+        <a href="{% url 'add_schedule' %}">Qo‘shish</a>
+        <a href="{% url 'qr' %}">QR</a>
+        <a href="{% url 'my_schedule' %}">Mening</a>
+        <a href="{% url 'upload_excel' %}">Excel</a>
+
+    </div>
+</div>
+
+<div class="container">
+    {% block content %}
+    {% endblock %}
+</div>
+
+</body>
+</html>

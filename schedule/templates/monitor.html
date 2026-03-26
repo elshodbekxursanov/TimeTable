@@ -1,0 +1,10 @@
+<meta http-equiv="refresh" content="30">
+
+<h1>Monitor</h1>
+
+{% for s in schedules %}
+<div>
+    <h2>{{ s.course }}</h2>
+    <p>{{ s.start_time }} - {{ s.end_time }}</p>
+</div>
+{% endfor %}
