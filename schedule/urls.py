@@ -5,11 +5,11 @@ from .views import home_view
 urlpatterns = [
     path('login/', views.login_view, name='login'),
     path('logout/', views.logout_view, name='logout'),
-    path('home/', home_view, name='home'),
+    path('', home_view, name='home'),
 
     path('register/', views.register_view, name='register'),
 
-    path('', views.schedule_view, name='schedule'),
+    path('s', views.schedule_view, name='schedule'),
     path('monitor/', views.monitor_view, name='monitor'),
     path('calendar/', views.calendar_view, name='calendar'),
 

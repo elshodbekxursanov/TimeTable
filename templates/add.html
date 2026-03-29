@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+.form-card{
+    max-width:600px;
+    margin:0 auto;
+    background:white;
+    padding:30px;
+    border-radius:18px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.1);
+    animation: fadeInUp 0.6s ease;
+}
+
+@keyframes fadeInUp{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.form-card h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+/* GROUP */
+.form-group{
+    margin-bottom:15px;
+    display:flex;
+    flex-direction:column;
+}
+
+/* INPUT + SELECT */
+.form-group select,
+.form-group input{
+    padding:12px;
+    border-radius:10px;
+    border:1px solid #cbd5e1;
+    outline:none;
+    transition:0.3s;
+    font-size:14px;
+}
+
+/* FOCUS EFFECT */
+.form-group select:focus,
+.form-group input:focus{
+    border-color:#6366f1;
+    box-shadow:0 0 0 3px rgba(99,102,241,0.2);
+    transform:scale(1.02);
+}
+
+/* BUTTON */
+.submit-btn{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(90deg,#6366f1,#3b82f6);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+/* BUTTON HOVER */
+.submit-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+</style>
+
+<div class="form-card">
+    <h2>📚 Dars qo‘shish</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <select name="course">
+                <option disabled selected>Kurs tanlang</option>
+                {% for c in courses %}
+                    <option value="{{ c.id }}">{{ c.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <select name="teacher">
+                <option disabled selected>O‘qituvchi tanlang</option>
+                {% for t in teachers %}
+                    <option value="{{ t.id }}">{{ t.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <select name="group">
+                <option disabled selected>Guruh tanlang</option>
+                {% for g in groups %}
+                    <option value="{{ g.id }}">{{ g.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <input type="text" name="room" placeholder="Xona tanlang)">
+        </div>
+
+        <div class="form-group">
+            <input type="time" name="start">
+        </div>
+
+        <div class="form-group">
+            <input type="time" name="end">
+        </div>
+
+        <div class="form-group">
+            <input type="date" name="date">
+        </div>
+
+        <button type="submit" class="submit-btn">Saqlash</button>
+    </form>
+</div>
+
+{% endblock %}

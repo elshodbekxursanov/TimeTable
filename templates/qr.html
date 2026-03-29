@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QR Generator Pro</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top, #0f172a, #020617);
+            color: white;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .wrapper {
+            width: 900px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .left, .right {
+            background: rgba(255,255,255,0.06);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .title {
+            font-size: 26px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: #cbd5e1;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            margin-bottom: 12px;
+            background: rgba(255,255,255,0.08);
+            color: white;
+        }
+
+        input::placeholder {
+            color: #94a3b8;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(135deg, #6366f1, #22c55e);
+            transition: 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(99,102,241,0.4);
+        }
+
+        .qr-box {
+            text-align: center;
+        }
+
+        .qr-box img {
+            width: 240px;
+            margin-top: 15px;
+            border-radius: 14px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        .empty {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-top: 30px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            background: rgba(34,197,94,0.2);
+            color: #22c55e;
+            border-radius: 20px;
+            font-size: 11px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <!-- LEFT SIDE -->
+    <div class="left">
+        <div class="badge">⚡ QR Generator Pro</div>
+        <div class="title">Link → QR Code</div>
+        <div class="subtitle">Link kiriting va instant QR code yarating</div>
+
+        <form method="GET" action="/qr/">
+            <input type="text" name="link" placeholder="https://example.com">
+
+            <button type="submit">🚀 Generate QR</button>
+        </form>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="right qr-box">
+        <div class="title">Result</div>
+
+        {% if qr_image %}
+            <img src="data:image/png;base64,{{ qr_image }}" />
+        {% else %}
+            <div class="empty">QR code hali yo‘q 😴</div>
+        {% endif %}
+    </div>
+
+</div>
+
+</body>
+</html>
